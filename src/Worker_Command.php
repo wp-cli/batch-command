@@ -40,6 +40,7 @@ class Worker_Command extends WP_CLI_Command {
 	 * @param array    $assoc_args Associative arguments. Unused.
 	 */
 	public function __invoke( $args, $assoc_args ) {
+		/** @var \wpdb $wpdb */
 		global $wpdb;
 
 		// phpcs:disable WordPress.PHP.NoSilencedErrors.Discouraged -- Handled below.
@@ -88,6 +89,7 @@ class Worker_Command extends WP_CLI_Command {
 
 			$status = 0;
 			pcntl_waitpid( $pid, $status );
+			/** @var int $status */
 
 			if ( pcntl_wifexited( $status ) ) {
 				$code    = pcntl_wexitstatus( $status );
@@ -131,6 +133,7 @@ class Worker_Command extends WP_CLI_Command {
 	 * @return never
 	 */
 	private function run_child( $job, $report ) {
+		/** @var \wpdb $wpdb */
 		global $wpdb;
 
 		$wpdb->db_connect();
@@ -160,7 +163,7 @@ class Worker_Command extends WP_CLI_Command {
 			}
 		);
 
-		/** @var string[] $args */
+		/** @var array<int, string> $args */
 		$args = $job['args'];
 		/** @var array<string, string|bool> $assoc_args */
 		$assoc_args = $job['assoc_args'];
