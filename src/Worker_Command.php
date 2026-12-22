@@ -170,6 +170,7 @@ class Worker_Command extends WP_CLI_Command {
 
 		WP_CLI::get_runner()->run_command( $args, $assoc_args, [ 'back_compat_conversions' => true ] );
 
+		// phpcs:ignore Generic.PHP.ForbiddenFunctions.FoundWithAlternative -- Terminates the forked child process after running a job.
 		exit( 0 );
 	}
 
